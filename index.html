@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAM BEAUTY | طلب المنتج</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        :root { --brown-dark:#3d3426; --cream-bg:#fdf6e9; --white:#fff; --pink-primary:#d81b7a; --pink-dark:#8f1550; --pink-light:#fde8f3; --pink-gradient:linear-gradient(135deg,#ff7eb3 0%,#d81b7a 100%); --text-gray:#6b635b; }
+        body { background: var(--cream-bg); background-image: radial-gradient(#efe3ce 1px,transparent 1px); background-size: 20px 20px; min-height: 100vh; color: var(--brown-dark); line-height: 1.6; padding-bottom: 50px; }
+        .container { max-width: 480px; margin: 0 auto; padding: 20px 15px; }
+        .brand-header { text-align: center; margin-bottom: 20px; padding: 18px 15px; background: #fdf8ee; border-radius: 24px; border: 1px solid #e9dec8; box-shadow: 0 6px 20px rgba(61,52,38,.06); }
+        .logo-svg { width: 105px; height: 105px; margin: 0 auto 4px; display: block; }
+        .brand-name-en { font-family: 'Cinzel',serif; color: var(--brown-dark); font-size: 1.35rem; font-weight: 700; line-height: 1.15; letter-spacing: 3px; }
+        .brand-name-en span { display: block; font-size: 1.55rem; letter-spacing: 5px; }
+        .page-heading { text-align: center; margin-bottom: 18px; }
+        .page-heading h1 { color: var(--pink-dark); font-size: 1.45rem; font-weight: 800; }
+        .page-heading p { color: var(--text-gray); font-size: .92rem; margin-top: 4px; }
+        .center-promo { text-align: center; margin: 6px 0 22px; padding: 16px 10px; background: linear-gradient(135deg,#fff0f6,#ffe0ef); border: 2px solid #f5a3c7; border-radius: 22px; box-shadow: 0 8px 25px rgba(216,27,122,.18); animation: promoPulse 1.6s ease-in-out infinite; }
+        .center-promo .promo-text { display: block; font-size: 1.75rem; font-weight: 900; color: #b0155f; line-height: 1.35; text-shadow: 0 2px 0 #fff, 0 4px 12px rgba(216,27,122,.25); animation: textPop 1.6s ease-in-out infinite; }
+        .center-promo .promo-gift { display: inline-block; margin-top: 6px; background: linear-gradient(135deg,#ff3b6b,#d81b7a); color: #fff; font-size: 1.05rem; font-weight: 800; padding: 6px 18px; border-radius: 50px; box-shadow: 0 6px 16px rgba(216,27,122,.4); }
+        @keyframes promoPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.03);} }
+        @keyframes textPop { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+        .card { background: var(--white); border-radius: 26px; padding: 20px; box-shadow: 0 10px 30px rgba(216,27,122,.08); margin-bottom: 20px; }
+        .product-title { color: var(--pink-dark); font-size: 1.4rem; font-weight: 800; text-align: center; margin-bottom: 6px; }
+        .product-desc { color: var(--text-gray); font-size: .93rem; text-align: center; margin-bottom: 12px; }
+        .features-list { list-style: none; margin-bottom: 16px; padding: 0 6px; }
+        .features-list li { display: flex; align-items: center; gap: 8px; padding: 5px 0; color: #4a4035; font-size: .95rem; font-weight: 500; }
+        .flower-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: var(--pink-light); color: var(--pink-primary); border-radius: 50%; font-size: .8rem; }
+        .price-box { text-align: center; color: #9e114b; font-size: 2.2rem; font-weight: 800; margin-top: 4px; }
+        .price-box small { font-size: 1.15rem; font-weight: 700; }
+        .product-image-box-bottom { position: relative; background: #fff; border: 2px solid #f8d7e8; border-radius: 24px; padding: 10px; height: 280px; display: flex; align-items: center; justify-content: center; margin-top: 18px; overflow: hidden; box-shadow: 0 10px 25px rgba(216,27,122,.12); }
+        .product-image-box-bottom img { width: 100%; height: 100%; object-fit: contain; border-radius: 16px; transition: transform .5s; }
+        .product-image-box-bottom:hover img { transform: scale(1.05); }
+        .offer-badge { position: absolute; top: 14px; right: 14px; background: linear-gradient(135deg,#ff3b6b,#d81b7a); color: #fff; font-size: .82rem; font-weight: 800; padding: 7px 15px; border-radius: 50px; z-index: 3; }
+        .form-title { color: var(--pink-dark); font-size: 1.25rem; font-weight: 800; text-align: center; margin-bottom: 18px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; color: var(--pink-dark); font-weight: 700; font-size: .9rem; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px 14px; border: 2px solid #f5dce9; border-radius: 14px; background: #fffafd; font-size: .96rem; color: var(--brown-dark); font-family: 'Tajawal',sans-serif; }
+        .form-group select:disabled { background: #f3edf0; color: #999; }
+        .delivery-fee-box { background: #fff5f9; border: 2px dashed #f5b8d4; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+        .fee-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: .9rem; color: var(--pink-dark); font-weight: 600; }
+        .fee-row.total { border-top: 1px solid #f5c6de; margin-top: 6px; padding-top: 8px; font-size: 1.08rem; font-weight: 800; color: #9e114b; }
+        .fee-note { font-size: .75rem; color: var(--text-gray); margin-top: 6px; }
+        .submit-btn { width: 100%; padding: 14px; background: var(--pink-gradient); color: #fff; border: none; border-radius: 15px; font-size: 1.08rem; font-weight: 800; cursor: pointer; margin-top: 4px; font-family: 'Tajawal',sans-serif; }
+        .success-msg { display: none; background: #e8f8ef; color: #1b7a4b; padding: 14px; border-radius: 14px; text-align: center; font-weight: 700; margin-top: 14px; }
+        .success-msg.show { display: block; }
+        .footer { text-align: center; color: var(--text-gray); font-size: .82rem; margin-top: 22px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="brand-header">
+            <svg class="logo-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="110" cy="110" r="96" fill="none" stroke="#3d3426" stroke-width="5.5"/>
+                <g fill="none" stroke="#3d3426" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M102 38 C140 35,152 65,148 92 C145 112,152 125,152 140 C152 150,145 160,135 164"/>
+                    <path d="M148 92 C152 98,154 104,151 110 C148 115,144 119,146 124 C148 128,142 131,139 132 C142 135,140 140,135 142 C132 146,133 153,127 157 C120 161,108 158,98 150"/>
+                    <path d="M128 94 C133 90,140 91,144 95"/>
+                    <path d="M130 102 C135 105,140 104,143 101"/>
+                    <path d="M102 38 C80 48,75 75,72 105 C69 135,78 158,92 172"/>
+                    <path d="M112 55 C92 72,82 100,88 135 C92 152,98 162,102 168"/>
+                    <path d="M96 152 C88 162,82 170,76 176"/>
+                    <path d="M98 150 C92 165,88 178,86 186"/>
+                    <path d="M125 160 C114 170,112 182,116 190"/>
+                    <path d="M76 95 C68 78,74 60,86 52 C89 68,85 84,76 95 Z"/>
+                    <path d="M75 93 C73 75,79 62,85 54"/>
+                    <path d="M77 116 C60 112,46 98,44 82 C60 84,74 96,77 116 Z"/>
+                    <path d="M70 109 C60 100,52 92,47 85"/>
+                    <path d="M78 138 C62 140,48 130,42 116 C58 115,72 124,78 138 Z"/>
+                    <path d="M68 131 C60 126,52 122,45 118"/>
+                </g>
+            </svg>
+            <div class="brand-name-en">KAM<span>BEAUTY</span></div>
+        </div>
+
+        <div class="page-heading">
+            <h1>🛍️ طلب منتج KAM BEAUTY</h1>
+            <p>املأ النموذج أدناه لتأكيد طلبك</p>
+        </div>
+
+        <div class="center-promo">
+            <span class="promo-text">إشتري واحدة والثانية هدية</span>
+            <span class="promo-gift">🎁 1 + 1 هدية</span>
+        </div>
+
+        <div class="card">
+            <h2 class="product-title">علبة KAM Beauty الفاخرة</h2>
+            <p class="product-desc">تصميم عصري أنيق يجمع بين الجمال والمتانة.</p>
+            <ul class="features-list">
+                <li><span class="flower-icon">✿</span> <span>جودة عالية ومتانة ممتازة</span></li>
+                <li><span class="flower-icon">✿</span> <span>تصميم أنيق وسهل الحمل</span></li>
+                <li><span class="flower-icon">✿</span> <span>توصيل سريع لجميع الولايات</span></li>
+            </ul>
+            <div class="price-box">2000 <small>دج</small></div>
+            <div class="product-image-box-bottom">
+                <div class="offer-badge">🎁 1 + 1 هدية</div>
+                <img src="product.jpg" alt="علبة KAM Beauty" onerror="this.src='https://placehold.co/600x450/fde8f3/d81b7a?text=KAM+BEAUTY'">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="form-title">📝 معلومات الطلب</h2>
+            <form id="orderForm">
+                <div class="form-group"><label>الاسم الكامل</label><input type="text" id="name" placeholder="أدخل اسمك الكامل" required></div>
+                <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="phone" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required></div>
+                <div class="form-group"><label>الولاية</label><select id="wilaya" required><option value="">اختر ولايتك</option></select></div>
+                <div class="form-group"><label>البلدية</label><select id="commune" required disabled><option value="">اختر الولاية أولاً</option></select></div>
+
+                <div class="delivery-fee-box">
+                    <div class="fee-row"><span>سعر العرض (1 + 1 هدية):</span><span>2000 دج</span></div>
+                    <div class="fee-row"><span>رسوم التوصيل:</span><span id="deliveryFee">— دج</span></div>
+                    <div class="fee-row total"><span>المجموع الكلي:</span><span id="totalPrice">— دج</span></div>
+                    <div class="fee-note" id="feeNote">يرجى اختيار الولاية لحساب سعر التوصيل</div>
+                </div>
+
+                <button type="submit" class="submit-btn">تأكيد الطلب 🛒</button>
+                <div class="success-msg" id="successMsg">هذا النموذج غير متصل باستقبال الطلبات؛ لم يتم إرسال طلبك.</div>
+            </form>
+        </div>
+        <div class="footer"><p>© 2026 KAM BEAUTY - جميع الحقوق محفوظة</p></div>
+    </div>
+
+    <script>
+        const PRODUCT_PRICE = 2000;
+        const wilayas = ["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+        const fees = [1000,600,700,600,600,600,700,900,500,600,1000,700,600,600,600,500,700,600,600,600,600,600,600,600,600,600,600,600,600,700,600,900,1000,600,500,600,1000,600,700,600,600,500,600,600,900,600,700,600,1000,1000,700,900,1000,1000,700,1000,700,700];
+
+        const wSel = document.getElementById('wilaya');
+        const cSel = document.getElementById('commune');
+
+        wilayas.forEach((n,i) => {
+            const o = document.createElement('option');
+            o.value = i + 1;
+            o.textContent = String(i+1).padStart(2,'0') + " - " + n;
+            wSel.appendChild(o);
+        });
+
+        wSel.addEventListener('change', async function() {
+            const code = parseInt(this.value);
+            cSel.innerHTML = '<option value="">اختر بلديتك</option>';
+            if (!code) { cSel.disabled = true; updateTotals(); return; }
+            cSel.disabled = false;
+
+            try {
+                const res = await fetch(`https://geo.api.gouv.dz/communes?wilaya_code=${code}`);
+                const data = await res.json();
+                cSel.innerHTML = '<option value="">اختر بلديتك</option>';
+                data.forEach(x => {
+                    const o = document.createElement('option');
+                    o.value = x.nom;
+                    o.textContent = x.nom;
+                    cSel.appendChild(o);
+                });
+            } catch(e) {
+                cSel.innerHTML = '<option value="">تعذر التحميل - اختر البلدية</option>';
+            }
+            updateTotals();
+        });
+
+        function updateTotals() {
+            const code = parseInt(wSel.value);
+            const subtotal = PRODUCT_PRICE;
+            const fEl = document.getElementById('deliveryFee');
+            const tEl = document.getElementById('totalPrice');
+            const nEl = document.getElementById('feeNote');
+            if (!code) {
+                fEl.textContent = '— دج';
+                tEl.textContent = subtotal + ' دج';
+                nEl.textContent = 'يرجى اختيار الولاية لحساب سعر التوصيل';
+                return;
+            }
+            const f = fees[code-1];
+            fEl.textContent = f + ' دج';
+            tEl.textContent = (subtotal + f) + ' دج';
+            nEl.textContent = 'التوصيل متوفر لجميع الولايات';
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const m = document.getElementById('successMsg');
+            m.classList.add('show');
+            setTimeout(() => m.classList.remove('show'), 6000);
+        });
+    </script>
+</body>
+</html>
